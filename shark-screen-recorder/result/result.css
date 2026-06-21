@@ -1,0 +1,111 @@
+:root {
+  --accent-primary: #2563EB;
+  --accent-green: #10B981;
+  --row-bg: #EEF2F6;
+  --text: #0F172A;
+  --text-muted: #64748B;
+  --bg: #F1F5F9;
+  --panel: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent-primary: #3B82F6;
+    --accent-green: #34D399;
+    --row-bg: #1E293B;
+    --text: #F1F5F9;
+    --text-muted: #94A3B8;
+    --bg: #0B1220;
+    --panel: #0F172A;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+.bar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--row-bg);
+}
+.bar-brand { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.logo {
+  width: 26px; height: 26px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent-green), var(--accent-primary));
+}
+.dim { color: var(--text-muted); font-size: 13px; font-weight: 400; }
+.bar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn {
+  border: 1px solid var(--row-bg); background: var(--panel); color: var(--text);
+  font-size: 13.5px; font-weight: 600; padding: 9px 14px; border-radius: 10px; cursor: pointer;
+}
+.btn:hover { background: var(--row-bg); }
+.btn.primary { background: var(--accent-primary); color: #fff; border-color: transparent; }
+.btn.primary:hover { filter: brightness(1.05); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn[aria-pressed="true"] { background: var(--accent-primary); color: #fff; border-color: transparent; }
+.bi { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
+.sep { width: 1px; align-self: stretch; background: var(--row-bg); margin: 0 2px; }
+
+/* ===== Annotation edit toolbar ===== */
+.editbar {
+  position: sticky; top: 57px; z-index: 9;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 8px 18px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--row-bg);
+}
+.tool-group { display: flex; align-items: center; gap: 4px; }
+.tool {
+  width: 34px; height: 34px; border-radius: 9px;
+  border: 1px solid var(--row-bg); background: var(--panel); color: var(--text);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.tool:hover { background: var(--row-bg); }
+.tool.active { background: var(--accent-primary); color: #fff; border-color: transparent; }
+.swatch {
+  width: 24px; height: 24px; border-radius: 50%; cursor: pointer;
+  border: 2px solid transparent; box-shadow: 0 0 0 1px rgba(100,116,139,.4) inset;
+}
+.swatch.active { border-color: var(--text); }
+
+#canvas {
+  max-width: 1100px; width: 100%; height: auto; display: block;
+  box-shadow: 0 10px 40px rgba(15,23,42,0.18); border-radius: 8px; background: #fff;
+}
+#canvas.editing { cursor: crosshair; box-shadow: 0 0 0 2px var(--accent-primary), 0 10px 40px rgba(15,23,42,0.18); }
+
+.stage { padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.hint { color: var(--text-muted); }
+#image-wrap { display: flex; flex-direction: column; align-items: center; gap: 0; max-width: 100%; }
+#image-wrap img, #image-wrap video {
+  max-width: 1100px; width: 100%; height: auto; display: block;
+  box-shadow: 0 10px 40px rgba(15,23,42,0.18); border-radius: 8px; background: #fff;
+}
+.drag-hint { margin-top: 4px; }
+
+/* Video preview specifics */
+.player { width: 100%; max-width: 1000px; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.trim {
+  width: 100%; max-width: 1000px; background: var(--panel);
+  border: 1px solid var(--row-bg); border-radius: 12px; padding: 14px 16px;
+}
+.trim h3 { margin: 0 0 6px; font-size: 14px; }
+.trim .row { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-muted); }
+.trim input[type=range] { flex: 1; accent-color: var(--accent-primary); }
+
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: #0F172A; color: #fff; padding: 10px 18px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.3); z-index: 50;
+}
+.badge-v2 {
+  font-size: 11px; font-weight: 700; color: var(--text-muted);
+  border: 1px dashed var(--text-muted); border-radius: 999px; padding: 2px 8px;
+}

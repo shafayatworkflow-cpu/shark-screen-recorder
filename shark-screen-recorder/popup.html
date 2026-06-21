@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shark Screen Recorder &amp; Screenshot</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="card">
+    <!-- ============ TOP BAR ============ -->
+    <header class="topbar">
+      <div class="brand" aria-hidden="true">
+        <!-- original shark-fin mark (matches icons/icon.svg) -->
+        <svg viewBox="0 0 128 128" width="20" height="20" fill="none">
+          <path fill="#fff" d="M 30 92 C 30 64, 40 34, 70 24 C 66 40, 66 58, 98 96 C 80 92, 70 96, 58 96 C 70 84, 60 78, 46 84 C 40 86, 34 89, 30 92 Z"/>
+        </svg>
+      </div>
+
+      <div class="segmented" role="tablist" aria-label="Choose tool">
+        <button class="seg active" id="seg-record" role="tab" aria-selected="true" aria-controls="screen-record" title="Recorder">
+          <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3z"/></svg>
+          <span>Record</span>
+        </button>
+        <button class="seg" id="seg-shot" role="tab" aria-selected="false" aria-controls="screen-shot" title="Screenshot">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+          <span>Screenshot</span>
+        </button>
+      </div>
+
+      <button class="iconbtn close" id="btn-close" title="Close" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+
+    <!-- ============ RECORDER SCREEN ============ -->
+    <section id="screen-record" class="screen" role="tabpanel" aria-labelledby="seg-record">
+      <!-- Source row -->
+      <button class="row" id="row-source" aria-haspopup="true">
+        <span class="row-ic">
+          <svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 21h6M12 17v4"/></svg>
+        </span>
+        <span class="row-main">
+          <span class="row-label">Source</span>
+          <span class="row-sub" id="source-value">Full screen</span>
+        </span>
+        <span class="row-chev"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+      <div class="menu" id="menu-source" hidden>
+        <button class="menu-item active" data-source="screen">Full screen</button>
+        <button class="menu-item" data-source="tab">Current tab</button>
+        <button class="menu-item" data-source="camera">Camera only</button>
+      </div>
+
+      <!-- Camera row -->
+      <button class="row" id="row-camera">
+        <span class="row-ic" id="cam-ic">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 8h12v8H4z"/><path d="M16 11l4-2v6l-4-2z"/><path class="slash" d="M3 3l18 18"/></svg>
+        </span>
+        <span class="row-main">
+          <span class="row-label">Camera</span>
+          <span class="row-sub" id="camera-value">No camera</span>
+        </span>
+        <span class="row-chev"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+      <div class="menu" id="menu-camera" hidden></div>
+
+      <!-- Microphone row -->
+      <button class="row" id="row-mic">
+        <span class="row-ic" id="mic-ic">
+          <svg viewBox="0 0 24 24" width="20" height="20"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </span>
+        <span class="row-main">
+          <span class="row-label">Microphone</span>
+          <span class="row-sub" id="mic-value">No microphone</span>
+          <span class="level"><span class="level-fill" id="mic-level"></span></span>
+        </span>
+        <span class="row-badge" id="mic-badge" hidden>No microphone selected</span>
+        <span class="row-chev"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>
+      <div class="menu" id="menu-mic" hidden></div>
+
+      <!-- Quality -->
+      <div class="quality">
+        <span>Quality</span>
+        <div class="seg-small" id="quality-seg">
+          <button class="qbtn active" data-q="720">720p</button>
+          <button class="qbtn" data-q="1080">1080p</button>
+        </div>
+      </div>
+
+      <button class="primary" id="btn-start">Start recording</button>
+      <p class="mic-hint" id="mic-hint"><svg viewBox="0 0 24 24" width="13" height="13"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M3 3l18 18"/></svg> Recording without microphone</p>
+
+      <div class="footnote">
+        <button class="link" id="btn-shortcuts">Keyboard shortcuts</button>
+        <button class="iconbtn small" id="btn-settings" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ SCREENSHOT SCREEN ============ -->
+    <section id="screen-shot" class="screen" role="tabpanel" aria-labelledby="seg-shot" hidden>
+      <h2 class="heading">Screenshot type</h2>
+      <div class="cards">
+        <button class="shotcard" data-shot="area">
+          <span class="card-ic">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path stroke-dasharray="3 3" d="M4 4h16v16H4z"/><path d="M9 9h6v6H9z"/></svg>
+          </span>
+          <span class="card-label">Custom area</span>
+        </button>
+        <button class="shotcard" data-shot="visible">
+          <span class="card-ic">
+            <svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M8 21h8"/></svg>
+          </span>
+          <span class="card-label">Full-screen</span>
+        </button>
+        <button class="shotcard selected" data-shot="full">
+          <span class="card-ic">
+            <svg viewBox="0 0 24 24" width="22" height="22"><rect x="6" y="2" width="12" height="6" rx="1"/><rect x="6" y="9" width="12" height="6" rx="1"/><rect x="6" y="16" width="12" height="6" rx="1"/></svg>
+          </span>
+          <span class="card-label">Full page</span>
+          <span class="card-star">Key feature</span>
+        </button>
+      </div>
+
+      <button class="primary" id="btn-shot">Capture full page</button>
+
+      <div class="footnote">
+        <button class="link" id="btn-shortcuts2">Keyboard shortcuts</button>
+      </div>
+    </section>
+
+    <!-- ============ SHORTCUTS PANEL ============ -->
+    <div class="overlay" id="shortcuts-panel" hidden>
+      <div class="panel">
+        <h3>Keyboard shortcuts</h3>
+        <div class="kbd-row"><span>Start / stop recording</span><kbd>Alt</kbd><kbd>Shift</kbd><kbd>R</kbd></div>
+        <div class="kbd-row"><span>Full-page screenshot</span><kbd>Alt</kbd><kbd>Shift</kbd><kbd>P</kbd></div>
+        <p class="muted">Change these at <code>chrome://extensions/shortcuts</code></p>
+        <button class="ghost" id="btn-shortcuts-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

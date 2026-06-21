@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 280" width="440" height="280" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect width="440" height="280" fill="url(#bgp)"/>
+  <g transform="translate(40,96)">
+    <rect width="88" height="88" rx="22" fill="#ffffff" opacity="0.16"/>
+    <rect x="8" y="8" width="72" height="72" rx="18" fill="#ffffff"/>
+    <g transform="translate(8,8) scale(0.5625)"><path fill="#2563EB" d="M 30 92 C 30 64, 40 34, 70 24 C 66 40, 66 58, 98 96 C 80 92, 70 96, 58 96 C 70 84, 60 78, 46 84 C 40 86, 34 89, 30 92 Z"/></g>
+  </g>
+  <g fill="#ffffff">
+    <text x="152" y="128" font-size="34" font-weight="800">Shark</text>
+    <text x="152" y="166" font-size="20" font-weight="600" opacity="0.95">Screen Recorder</text>
+    <text x="152" y="194" font-size="20" font-weight="600" opacity="0.95">&amp; Screenshot</text>
+    <text x="152" y="232" font-size="14" font-weight="400" opacity="0.85">Free · Local · Private</text>
+  </g>
+</svg>

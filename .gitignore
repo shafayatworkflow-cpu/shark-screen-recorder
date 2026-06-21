@@ -1,0 +1,15 @@
+# build artifacts
+*.zip
+
+# the privacy policy is published in its own repo
+privacy-site/
+
+# macOS
+.DS_Store
+
+# editor
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/

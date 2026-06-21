@@ -1,0 +1,255 @@
+/* ===== Design tokens (fresh blue + green) ===== */
+:root {
+  --accent-primary: #2563EB;
+  --accent-green: #10B981;
+  --selected-bg: #D1FAE5;
+  --row-bg: #EEF2F6;
+  --text: #0F172A;
+  --text-muted: #64748B;
+  --warning-bg: #FBF0C4;
+  --warning-badge: #F3D14E;
+  --card-bg: #ffffff;
+  --shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+  --radius-card: 20px;
+  --radius-row: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent-primary: #3B82F6;
+    --accent-green: #34D399;
+    --selected-bg: #064E3B;
+    --row-bg: #1E293B;
+    --text: #F1F5F9;
+    --text-muted: #94A3B8;
+    --warning-bg: #3F3416;
+    --warning-badge: #C9A93A;
+    --card-bg: #0F172A;
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  }
+}
+
+* { box-sizing: border-box; }
+/* author display rules below would otherwise beat the UA [hidden] style */
+[hidden] { display: none !important; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 352px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  /* fill the whole popup with the card color so no white shows around it;
+     the browser/OS rounds the popup window's corners */
+  background: var(--card-bg);
+}
+svg { stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius-card);
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===== Top bar ===== */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.brand {
+  width: 32px; height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--accent-green), var(--accent-primary));
+  display: flex; align-items: center; justify-content: center;
+  flex: 0 0 auto;
+}
+.brand svg { stroke: none; }
+
+.segmented {
+  flex: 1 1 auto;
+  display: flex;
+  background: var(--row-bg);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+.seg {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  border: 0; background: transparent;
+  border-radius: 999px;
+  padding: 7px 8px;
+  font-size: 12.5px; font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background .15s, color .15s, box-shadow .15s;
+}
+.seg svg { width: 16px; height: 16px; }
+.seg.active {
+  background: var(--card-bg);
+  color: var(--text);
+  box-shadow: 0 1px 4px rgba(15,23,42,.15);
+}
+
+.iconbtn {
+  border: 0; background: transparent; cursor: pointer;
+  color: var(--text-muted);
+  width: 32px; height: 32px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  flex: 0 0 auto;
+}
+.iconbtn:hover { background: var(--row-bg); color: var(--text); }
+.iconbtn.small { width: 26px; height: 26px; }
+
+/* ===== Rows ===== */
+.screen { display: flex; flex-direction: column; gap: 10px; }
+.row {
+  position: relative;
+  display: flex; align-items: center; gap: 12px;
+  width: 100%;
+  background: var(--row-bg);
+  border: 0; border-radius: var(--radius-row);
+  padding: 12px 14px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+  transition: filter .12s;
+}
+.row:hover { filter: brightness(0.98); }
+.row.disabled { opacity: .55; cursor: default; pointer-events: none; }
+.row-ic {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: var(--card-bg);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text); flex: 0 0 auto;
+}
+.row-ic .slash { display: none; }
+#cam-ic.off { color: #EF4444; }
+#cam-ic.off .slash { display: block; }
+.row-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.row-label { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+.row-sub { font-size: 14px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* leave room so the mic value clears the red badge when no mic is selected */
+#row-mic.no-mic .row-main { padding-right: 140px; }
+.row-chev { color: var(--text-muted); flex: 0 0 auto; }
+.row-badge {
+  position: absolute; right: 38px; top: 50%; transform: translateY(-50%);
+  font-size: 10.5px; font-weight: 700; line-height: 1;
+  background: #EF4444; color: #fff;
+  padding: 5px 9px; border-radius: 7px; z-index: 2;
+}
+
+/* live mic level */
+.level { height: 4px; background: rgba(100,116,139,.25); border-radius: 999px; margin-top: 6px; overflow: hidden; }
+.level-fill { display: block; height: 100%; width: 0%; background: var(--accent-green); border-radius: 999px; transition: width .06s linear; }
+
+/* ===== Dropdown menus ===== */
+.menu {
+  background: var(--card-bg);
+  border: 1px solid var(--row-bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 6px;
+  display: flex; flex-direction: column; gap: 2px;
+  margin-top: -4px;
+}
+.menu-item {
+  border: 0; background: transparent; text-align: left;
+  padding: 9px 10px; border-radius: 8px; cursor: pointer;
+  font-size: 13.5px; color: var(--text);
+}
+.menu-item:hover { background: var(--row-bg); }
+.menu-item.active { background: var(--selected-bg); color: var(--accent-green); font-weight: 600; }
+
+/* ===== Quality ===== */
+.quality { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px; font-size: 13px; color: var(--text-muted); font-weight: 600; }
+.seg-small { display: flex; background: var(--row-bg); border-radius: 999px; padding: 3px; }
+.qbtn { border: 0; background: transparent; padding: 5px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--text-muted); cursor: pointer; }
+.qbtn.active { background: var(--card-bg); color: var(--text); box-shadow: 0 1px 3px rgba(15,23,42,.15); }
+
+/* ===== Primary button ===== */
+.primary {
+  width: 100%;
+  border: 0; border-radius: 999px;
+  background: var(--accent-primary);
+  color: #fff;
+  font-size: 15px; font-weight: 700;
+  padding: 14px;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: filter .12s, transform .05s;
+}
+.primary:hover { filter: brightness(1.05); }
+.primary:active { transform: translateY(1px); }
+.primary.recording { background: #EF4444; }
+.primary:disabled { opacity: .6; cursor: progress; }
+
+/* ===== Screenshot cards ===== */
+.heading { font-size: 15px; font-weight: 700; margin: 2px 2px 4px; }
+.cards { display: flex; gap: 8px; }
+.shotcard {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  background: var(--row-bg);
+  border: 2px solid transparent;
+  border-radius: var(--radius-row);
+  padding: 16px 6px 14px;
+  cursor: pointer;
+  color: var(--text);
+  position: relative;
+}
+.card-ic { color: var(--text-muted); display: flex; align-items: center; justify-content: center; }
+.shotcard.selected { background: var(--selected-bg); border-color: var(--accent-green); }
+.shotcard.selected .card-ic { color: var(--accent-green); }
+.card-label { font-size: 12.5px; font-weight: 600; text-align: center; }
+.card-star {
+  position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
+  font-size: 9px; font-weight: 700; letter-spacing: .02em;
+  background: var(--accent-green); color: #fff;
+  padding: 3px 8px; border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* subtle "no mic" reminder under the Start button */
+.mic-hint {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  margin: 8px 0 0; font-size: 12px; color: var(--text-muted);
+}
+.mic-hint svg { width: 13px; height: 13px; }
+
+/* a row that doesn't apply to the current source (e.g. Camera in camera-only) */
+.row.disabled { opacity: .55; cursor: default; pointer-events: none; }
+
+/* ===== Footnote ===== */
+.footnote { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+.link { border: 0; background: transparent; color: var(--text-muted); font-size: 12.5px; cursor: pointer; padding: 4px; text-decoration: underline; }
+.link:hover { color: var(--text); }
+
+/* ===== Overlays / panels ===== */
+.overlay {
+  position: absolute; inset: 0;
+  background: rgba(15,23,42,.45);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 20;
+}
+.panel {
+  background: var(--card-bg); border-radius: 16px; padding: 18px; width: 88%;
+  box-shadow: var(--shadow);
+}
+.panel h3 { margin: 0 0 12px; font-size: 15px; }
+.kbd-row { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 13px; }
+.kbd-row span { flex: 1; }
+kbd {
+  font-family: inherit; font-size: 11px; font-weight: 700;
+  background: var(--row-bg); border-radius: 6px; padding: 3px 7px;
+  border: 1px solid rgba(100,116,139,.3);
+}
+.muted { color: var(--text-muted); font-size: 12px; }
+.muted code { background: var(--row-bg); padding: 1px 5px; border-radius: 5px; }
+.ghost { width: 100%; border: 1px solid var(--row-bg); background: transparent; color: var(--text); border-radius: 10px; padding: 9px; font-weight: 600; cursor: pointer; margin-top: 6px; }
+.ghost:hover { background: var(--row-bg); }
+
+/* focus accessibility */
+button:focus-visible, .seg:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }

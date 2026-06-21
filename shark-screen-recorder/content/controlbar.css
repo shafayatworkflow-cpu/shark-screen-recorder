@@ -1,0 +1,42 @@
+/* Floating recording control bar — injected onto the page during recording. */
+#shark-controlbar {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 2147483646;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #0F172A;
+  color: #fff;
+  border-radius: 999px;
+  padding: 8px 10px 8px 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  user-select: none;
+  cursor: grab;
+}
+#shark-controlbar.dragging { cursor: grabbing; }
+#shark-controlbar .sc-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #EF4444; margin-right: 4px;
+  animation: shark-pulse 1.2s infinite;
+}
+#shark-controlbar.paused .sc-dot { animation: none; background: #F3D14E; }
+@keyframes shark-pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+#shark-controlbar .sc-time {
+  font-variant-numeric: tabular-nums;
+  font-size: 14px; font-weight: 700; min-width: 52px; margin-right: 4px;
+}
+#shark-controlbar button {
+  border: 0; background: rgba(255,255,255,0.08); color: #fff;
+  width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background .12s;
+}
+#shark-controlbar button:hover { background: rgba(255,255,255,0.18); }
+#shark-controlbar button.sc-stop { background: #EF4444; }
+#shark-controlbar button.sc-stop:hover { background: #f05a5a; }
+#shark-controlbar svg { width: 16px; height: 16px; stroke: #fff; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#shark-controlbar svg.fill { fill: #fff; stroke: none; }

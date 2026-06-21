@@ -1,0 +1,24 @@
+/* Draggable circular webcam bubble — a real element on the captured surface,
+   so it appears naturally in screen/tab recordings (no manual compositing). */
+#shark-camera-bubble {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 2147483646;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.4);
+  border: 3px solid #fff;
+  cursor: grab;
+  background: #000;
+}
+#shark-camera-bubble.dragging { cursor: grabbing; }
+#shark-camera-bubble video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* mirror like a selfie view */
+  display: block;
+}

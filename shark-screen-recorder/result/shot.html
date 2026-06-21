@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Screenshot · Shark</title>
+  <link rel="stylesheet" href="result.css" />
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-brand">
+      <span class="logo"></span>
+      <strong>Screenshot</strong>
+      <span class="dim" id="meta"></span>
+    </div>
+    <div class="bar-actions">
+      <button class="btn" id="edit-toggle" aria-pressed="false">
+        <svg viewBox="0 0 24 24" class="bi"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg> Edit
+      </button>
+      <span class="sep"></span>
+      <button class="btn" id="copy"><svg viewBox="0 0 24 24" class="bi"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5h10"/></svg> Copy</button>
+      <button class="btn" id="png"><svg viewBox="0 0 24 24" class="bi"><path d="M12 3v12M7 11l5 5 5-5"/><path d="M5 21h14"/></svg> PNG</button>
+      <button class="btn" id="jpg"><svg viewBox="0 0 24 24" class="bi"><path d="M12 3v12M7 11l5 5 5-5"/><path d="M5 21h14"/></svg> JPG</button>
+      <button class="btn primary" id="pdf"><svg viewBox="0 0 24 24" class="bi"><path d="M12 3v12M7 11l5 5 5-5"/><path d="M5 21h14"/></svg> PDF</button>
+    </div>
+  </header>
+
+  <!-- Annotation toolbar (shown in Edit mode) -->
+  <div class="editbar" id="editbar" hidden>
+    <div class="tool-group">
+      <button class="tool active" data-tool="rect" title="Rectangle (R)">
+        <svg viewBox="0 0 24 24" class="bi"><rect x="4" y="6" width="16" height="12" rx="1"/></svg>
+      </button>
+      <button class="tool" data-tool="arrow" title="Arrow (A)">
+        <svg viewBox="0 0 24 24" class="bi"><path d="M5 19L19 5M19 5h-7M19 5v7"/></svg>
+      </button>
+    </div>
+    <span class="sep"></span>
+    <div class="tool-group" id="swatches"></div>
+    <span class="sep"></span>
+    <div class="tool-group">
+      <button class="tool" id="undo" title="Undo (⌘Z)">
+        <svg viewBox="0 0 24 24" class="bi"><path d="M9 7L4 12l5 5"/><path d="M4 12h11a5 5 0 0 1 0 10h-3"/></svg>
+      </button>
+      <button class="tool" id="clear" title="Clear all">
+        <svg viewBox="0 0 24 24" class="bi"><path d="M5 7h14M9 7V5h6v2M7 7l1 12h8l1-12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <main class="stage" id="stage">
+    <p class="hint" id="hint">Loading screenshot…</p>
+    <canvas id="canvas" hidden></canvas>
+    <div id="image-wrap"></div>
+    <p class="dim drag-hint" id="drag-hint" hidden>Tip: drag the image to your desktop to save it.</p>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="../lib/idb.js"></script>
+  <script src="../lib/pdf.js"></script>
+  <script src="shot.js"></script>
+</body>
+</html>

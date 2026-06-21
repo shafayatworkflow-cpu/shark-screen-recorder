@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10B981"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <filter id="sh2" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="26" flood-color="#0b1220" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg2)"/>
+
+  <g fill="#ffffff">
+    <text x="96" y="300" font-size="64" font-weight="800">Full-page screenshots</text>
+    <text x="96" y="378" font-size="64" font-weight="800">that actually work.</text>
+    <text x="96" y="470" font-size="30" font-weight="400" opacity="0.92">Scroll-and-stitch capture · export PNG, JPG &amp; PDF</text>
+  </g>
+
+  <!-- popup mock: screenshot tab -->
+  <g transform="translate(820,170)" filter="url(#sh2)">
+    <rect width="360" height="420" rx="24" fill="#ffffff"/>
+    <g transform="translate(24,28)">
+      <rect width="36" height="36" rx="10" fill="url(#bg2)"/>
+      <g transform="scale(0.281)"><path fill="#ffffff" d="M 30 92 C 30 64, 40 34, 70 24 C 66 40, 66 58, 98 96 C 80 92, 70 96, 58 96 C 70 84, 60 78, 46 84 C 40 86, 34 89, 30 92 Z"/></g>
+      <rect x="56" y="2" width="200" height="32" rx="16" fill="#EEF2F6"/>
+      <rect x="160" y="5" width="92" height="26" rx="13" fill="#ffffff"/>
+      <text x="108" y="23" font-size="13" font-weight="600" fill="#64748B" text-anchor="middle">Record</text>
+      <text x="206" y="23" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">Screenshot</text>
+    </g>
+    <text x="24" y="104" font-size="16" font-weight="800" fill="#0F172A">Screenshot type</text>
+    <!-- cards -->
+    <g transform="translate(24,120)">
+      <rect width="98" height="96" rx="14" fill="#EEF2F6"/>
+      <rect x="33" y="22" width="32" height="32" rx="6" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="3 3"/>
+      <text x="49" y="80" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle">Custom</text>
+    </g>
+    <g transform="translate(131,120)">
+      <rect width="98" height="96" rx="14" fill="#EEF2F6"/>
+      <rect x="30" y="24" width="38" height="26" rx="4" fill="none" stroke="#64748B" stroke-width="2"/>
+      <text x="49" y="80" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle">Full-screen</text>
+    </g>
+    <g transform="translate(238,120)">
+      <rect width="98" height="96" rx="14" fill="#D1FAE5" stroke="#10B981" stroke-width="2"/>
+      <g stroke="#10B981" stroke-width="2" fill="none">
+        <rect x="34" y="18" width="30" height="14" rx="2"/>
+        <rect x="34" y="36" width="30" height="14" rx="2"/>
+        <rect x="34" y="54" width="30" height="10" rx="2"/>
+      </g>
+      <text x="49" y="84" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Full page</text>
+    </g>
+    <g transform="translate(24,240)">
+      <rect width="312" height="50" rx="25" fill="#2563EB"/>
+      <text x="156" y="32" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Capture full page</text>
+    </g>
+  </g>
+</svg>
